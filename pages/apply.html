@@ -299,11 +299,11 @@ IGF.mountApplyForm = function (container, source) {
         '<div class="igf-form-panel-head"><span class="igf-form-step-num">01</span><h2 class="igf-form-step-title">Who you are</h2></div>' +
         '<div class="igf-two">' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-name">Full name</label>' +
-            '<input class="igf-input" id="igf-name" type="text" placeholder="First and last"></div>' +
+            '<input class="igf-input" id="igf-name" type="text" autocomplete="name" placeholder="First and last"></div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-email">Email</label>' +
-            '<input class="igf-input" id="igf-email" type="email" placeholder="you@example.com"></div>' +
+            '<input class="igf-input" id="igf-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-phone">Phone</label>' +
-            '<input class="igf-input" id="igf-phone" type="tel" placeholder="(561) 000-0000"></div>' +
+            '<input class="igf-input" id="igf-phone" type="tel" autocomplete="tel" placeholder="(561) 000-0000"></div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-format">How you want to train</label>' +
             '<select class="igf-select" id="igf-format">' +
               '<option value="">Choose one</option>' +
@@ -370,9 +370,9 @@ IGF.mountApplyForm = function (container, source) {
           '<div>' +
             '<div class="igf-field-label" style="margin-bottom:12px">How committed are you, honestly?</div>' +
             '<div class="igf-commit-list">' +
-              '<button type="button" class="igf-commit-btn" data-igf-commit="All in"><span>All in. I\'ll do the boring work and I\'ll show up when it isn\'t fun.</span><span class="igf-commit-badge">Selected</span></button>' +
-              '<button type="button" class="igf-commit-btn" data-igf-commit="Committed but busy"><span>Committed, but life is busy and I\'ll need the plan to be realistic.</span><span class="igf-commit-badge">Selected</span></button>' +
-              '<button type="button" class="igf-commit-btn" data-igf-commit="Curious"><span>Curious. I want to know what this involves before I commit to anything.</span><span class="igf-commit-badge">Selected</span></button>' +
+              '<button type="button" class="igf-commit-btn" data-igf-commit="All in" aria-pressed="false"><span>All in. I\'ll do the boring work and I\'ll show up when it isn\'t fun.</span><span class="igf-commit-badge">Selected</span></button>' +
+              '<button type="button" class="igf-commit-btn" data-igf-commit="Committed but busy" aria-pressed="false"><span>Committed, but life is busy and I\'ll need the plan to be realistic.</span><span class="igf-commit-badge">Selected</span></button>' +
+              '<button type="button" class="igf-commit-btn" data-igf-commit="Curious" aria-pressed="false"><span>Curious. I want to know what this involves before I commit to anything.</span><span class="igf-commit-badge">Selected</span></button>' +
             '</div>' +
           '</div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-ref">How did you find us?</label>' +
@@ -384,7 +384,7 @@ IGF.mountApplyForm = function (container, source) {
       '<div class="igf-hp" aria-hidden="true"><label for="igf-website">Website</label>' +
         '<input id="igf-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>' +
       '<div class="igf-form-foot">' +
-        '<div class="igf-form-error" data-igf-error></div>' +
+        '<div class="igf-form-error" data-igf-error role="alert" aria-live="assertive"></div>' +
         '<button type="button" class="igf-submit-btn" data-igf-submit>Submit application</button>' +
         '<p class="igf-form-footnote">A real person reads every application. You\'ll hear back within two business days either way — including if the answer is no.</p>' +
       '</div>' +
@@ -407,19 +407,33 @@ IGF.mountApplyForm = function (container, source) {
   commitBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.commitment = btn.getAttribute('data-igf-commit');
-      commitBtns.forEach(function (b) { b.classList.toggle('is-selected', b === btn); });
+      commitBtns.forEach(function (b) {
+        b.classList.toggle('is-selected', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
     });
   });
 
   function val(id) { return container.querySelector('#' + id).value; }
 
-  function showError(msg) {
+  var lastInvalid = null;
+  function showError(msg, fieldId) {
     errorEl.textContent = msg;
     errorEl.classList.add('is-visible');
+    if (lastInvalid) lastInvalid.removeAttribute('aria-invalid');
+    lastInvalid = null;
+    var field = fieldId === 'commit' ? commitBtns[0] : (fieldId ? container.querySelector('#' + fieldId) : null);
+    if (field) {
+      if (fieldId !== 'commit') { field.setAttribute('aria-invalid', 'true'); lastInvalid = field; }
+      // Jump to the field that needs fixing so nobody hunts through a long form.
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: 'center' });
+    }
   }
   function clearError() {
     errorEl.textContent = '';
     errorEl.classList.remove('is-visible');
+    if (lastInvalid) { lastInvalid.removeAttribute('aria-invalid'); lastInvalid = null; }
   }
 
   submitBtn.addEventListener('click', function (e) {
@@ -438,17 +452,18 @@ IGF.mountApplyForm = function (container, source) {
     state.investment = val('igf-invest');
     state.referral = val('igf-ref');
 
-    if (!state.fullName.trim()) return showError('We need your name.');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email.trim())) return showError('That email address will not work.');
-    if (!state.format) return showError('Pick how you want to train — in person, hybrid, or online.');
-    if (state.situation.trim().length < 25) return showError('Tell us more about what is going on. A sentence or two is not enough to go on.');
-    if (!state.timeline) return showError('Let us know when you want to start.');
-    if (!state.investment) return showError('Answer the investment question. It saves us both time.');
-    if (!state.commitment) return showError('Pick a commitment level. Honestly, not aspirationally.');
+    if (!state.fullName.trim()) return showError('We need your name.', 'igf-name');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email.trim())) return showError('That email address will not work.', 'igf-email');
+    if (!state.format) return showError('Pick how you want to train — in person, hybrid, or online.', 'igf-format');
+    if (state.situation.trim().length < 25) return showError('Tell us more about what is going on. A sentence or two is not enough to go on.', 'igf-situation');
+    if (!state.timeline) return showError('Let us know when you want to start.', 'igf-when');
+    if (!state.investment) return showError('Answer the investment question. It saves us both time.', 'igf-invest');
+    if (!state.commitment) return showError('Pick a commitment level. Honestly, not aspirationally.', 'commit');
 
     clearError();
 
     state.sending = true;
+    var submitLabel = submitBtn.textContent;
     submitBtn.textContent = 'Sending…';
 
     var finish = function () {
@@ -480,7 +495,14 @@ IGF.mountApplyForm = function (container, source) {
     )).then(function () {
       if (window.gtag) { gtag('event', 'conversion', {'send_to': 'AW-594857657/o00jCNmMr7oZELmd05sC'}); }
       finish();
-    }).catch(finish);
+    }).catch(function () {
+      // The request never left the phone (no signal, flaky Wi-Fi). Keep every
+      // answer on screen and let them try again, instead of a thank-you screen
+      // for an application nobody received.
+      state.sending = false;
+      submitBtn.textContent = submitLabel;
+      showError('Your application did not send. Check your connection and tap Submit again. Your answers are still here.');
+    });
   });
 };
 </script>
