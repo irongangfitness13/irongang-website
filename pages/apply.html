@@ -60,6 +60,7 @@
 .igf-eyebrow-label{ color:#d4b896; font-size:14px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; }
 .igf-eyebrow-label--lg{ font-size:20px; }
 .igf-eyebrow-label--red{ color:#8b1a1a; }
+.igf-eyebrow-label--on-dark{ color:#e04848; } /* red text on black needs the brighter red for 4.5:1 contrast */
 
 /* ---- headings ---- */
 .igf-h1{ margin:0; font-weight:900; line-height:0.9; letter-spacing:-0.02em; text-transform:uppercase; color:#fff; font-size:clamp(52px,8.4vw,116px); }
@@ -91,7 +92,7 @@
 .igf-nav-desktop{ display:flex; align-items:center; gap:34px; }
 .igf-nav-link{ display:block; padding:6px 0; color:#fff; font-size:16px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border-bottom:2px solid transparent; }
 .igf-nav-link:hover{ color:#d4b896; border-bottom-color:#d4b896; }
-.igf-nav-apply{ background:#8b1a1a; color:#fff; padding:13px 24px; font-size:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; transition:background 120ms cubic-bezier(.2,0,0,1); }
+.igf-nav-apply{ display:inline-flex; align-items:center; min-height:44px; background:#8b1a1a; color:#fff; padding:13px 24px; font-size:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-nav-apply:hover{ background:#a82323; color:#fff; }
 .igf-nav-apply:active{ background:#6d1313; }
 .igf-burger{ display:none; align-items:center; justify-content:center; width:48px; height:48px; background:transparent; border:1px solid #2a2a2a; color:#fff; padding:0; }
@@ -110,14 +111,14 @@
 .igf-foot-brand p{ margin:0; max-width:320px; color:#9a9a9a; font-size:17px; font-weight:500; line-height:1.5; }
 .igf-foot-col{ display:flex; flex-direction:column; gap:14px; }
 .igf-foot-head{ color:#d4b896; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
-.igf-foot-link{ color:#e8e4dd; font-size:17px; font-weight:600; }
+.igf-foot-link{ color:#e8e4dd; font-size:17px; font-weight:600; display:inline-block; padding:6px 0; margin:-6px 0; }
 .igf-foot-link:hover{ color:#d4b896; }
 .igf-foot-apply{ margin-top:8px; display:block; text-align:center; border:2px solid #fff; color:#fff; padding:14px 20px; font-size:15px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; }
 .igf-foot-apply:hover{ background:#fff; color:#000; }
 .igf-foot-bottom{ margin-top:56px; padding-top:24px; border-top:1px solid #1c1c1c; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
-.igf-foot-copy{ color:#6b6b6b; font-size:14px; font-weight:500; letter-spacing:0.04em; }
-.igf-foot-tag{ color:#6b6b6b; font-size:14px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
-.igf-foot-tag span{ color:#8b1a1a; }
+.igf-foot-copy{ color:#8a8a8a; font-size:14px; font-weight:500; letter-spacing:0.04em; }
+.igf-foot-tag{ color:#8a8a8a; font-size:14px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
+.igf-foot-tag span{ color:#e04848; }
 @media (max-width:960px){ .igf-foot-grid{ grid-template-columns:1fr 1fr; } }
 @media (max-width:620px){ .igf-foot-grid{ grid-template-columns:1fr; } }
 
@@ -144,7 +145,7 @@
 /* ---- guide grid cards ---- */
 .igf-guide-card{ display:flex; flex-direction:column; justify-content:space-between; gap:40px; background:#0a0a0a; padding:36px 30px 30px; min-height:340px; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-guide-card:hover{ background:#1c1c1c; }
-.igf-guide-num{ color:#8b1a1a; font-size:13px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; }
+.igf-guide-num{ color:#e04848; font-size:13px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; }
 .igf-guide-title{ margin:14px 0 0; color:#fff; font-size:38px; font-weight:900; line-height:0.95; letter-spacing:-0.01em; text-transform:uppercase; }
 .igf-guide-copy{ margin:14px 0 0; color:#9a9a9a; font-size:18px; font-weight:500; line-height:1.45; }
 .igf-guide-cta{ color:#d4b896; font-size:15px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; }
@@ -163,14 +164,14 @@
 .igf-fit-row--red{ border-left:6px solid #8b1a1a; }
 .igf-fit-num{ font-size:18px; font-weight:900; letter-spacing:0.1em; flex:0 0 auto; }
 .igf-fit-num--tan{ color:#d4b896; }
-.igf-fit-num--red{ color:#8b1a1a; }
+.igf-fit-num--red{ color:#e04848; }
 .igf-fit-copy{ margin:0; font-size:18px; font-weight:500; line-height:1.5; }
 .igf-fit-copy--light{ color:#e8e4dd; }
 .igf-fit-copy--muted{ color:#9a9a9a; }
 
 /* ---- ways to train / coach cards ---- */
 .igf-tier-card{ background:#0a0a0a; padding:38px 32px; display:flex; flex-direction:column; gap:18px; }
-.igf-tier-kicker{ color:#8b1a1a; font-size:18px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; }
+.igf-tier-kicker{ color:#e04848; font-size:18px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; }
 .igf-tier-title{ margin:0; color:#fff; font-size:36px; font-weight:900; line-height:0.95; text-transform:uppercase; }
 .igf-tier-copy{ margin:0; color:#9a9a9a; font-size:18px; font-weight:500; line-height:1.5; }
 
@@ -192,18 +193,18 @@
 .igf-proof-triangle{ display:block; width:0; height:0; border-left:24px solid #fff; border-top:15px solid transparent; border-bottom:15px solid transparent; margin-left:6px; }
 .igf-proof-label{ position:absolute; left:16px; bottom:16px; color:#d4b896; font-size:13px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; }
 .igf-proof-caption{ padding:22px 24px; color:#9a9a9a; font-size:16px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; }
-.igf-cred-link{ color:#d4b896; text-decoration:none; border-bottom:2px solid #8b1a1a; padding-bottom:2px; }
+.igf-cred-link{ color:#d4b896; text-decoration:none; border-bottom:2px solid #8b1a1a; padding-bottom:2px; display:inline-block; padding-top:10px; margin-top:-10px; }
 .igf-cred-link:hover{ color:#e3cdae; border-bottom-color:#a82323; }
 
 /* ---- apply form ---- */
 .igf-form-stack{ display:flex; flex-direction:column; gap:2px; background:#2a2a2a; border:1px solid #2a2a2a; }
 .igf-form-panel{ background:#0a0a0a; padding:40px 34px; }
 .igf-form-panel-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:26px; }
-.igf-form-step-num{ color:#8b1a1a; font-size:15px; font-weight:900; letter-spacing:0.16em; }
+.igf-form-step-num{ color:#e04848; font-size:15px; font-weight:900; letter-spacing:0.16em; }
 .igf-form-step-title{ margin:0; color:#fff; font-size:30px; font-weight:900; letter-spacing:0.01em; text-transform:uppercase; }
 .igf-field{ display:flex; flex-direction:column; }
 .igf-field-label{ display:block; margin-bottom:8px; color:#d4b896; font-size:16px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; }
-.igf-field-hint{ margin:0 0 10px; color:#6b6b6b; font-size:16px; font-weight:500; line-height:1.4; }
+.igf-field-hint{ margin:0 0 10px; color:#8a8a8a; font-size:16px; font-weight:500; line-height:1.4; }
 .igf-input, .igf-select, .igf-textarea{ width:100%; background:#000; border:1px solid #2a2a2a; color:#fff; font-size:19px; font-weight:500; padding:15px; }
 .igf-textarea{ font-size:18px; line-height:1.5; resize:vertical; }
 .igf-input:focus, .igf-select:focus, .igf-textarea:focus{ outline:2px solid #d4b896; outline-offset:2px; border-color:#d4b896; }
@@ -220,12 +221,12 @@
 .igf-submit-btn{ border:0; background:#8b1a1a; color:#fff; padding:24px; font-size:21px; font-weight:900; letter-spacing:0.1em; text-transform:uppercase; box-shadow:7px 7px 0 0 #d4b896; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-submit-btn:hover{ background:#a82323; }
 .igf-submit-btn:active{ background:#6d1313; transform:translate(2px,2px); box-shadow:5px 5px 0 0 #d4b896; }
-.igf-form-footnote{ margin:0; color:#6b6b6b; font-size:16px; font-weight:500; line-height:1.45; }
+.igf-form-footnote{ margin:0; color:#8a8a8a; font-size:16px; font-weight:500; line-height:1.45; }
 .igf-form-success{ display:none; border:1px solid #2a2a2a; border-top:4px solid #8b1a1a; background:#0a0a0a; padding:56px 40px; flex-direction:column; align-items:flex-start; gap:20px; }
 .igf-form-success.is-visible{ display:flex; }
 .igf-form-success h2{ margin:0; color:#fff; font-size:clamp(38px,5.4vw,68px); font-weight:900; line-height:0.92; letter-spacing:-0.02em; text-transform:uppercase; }
 .igf-form-success p{ margin:0; color:#e8e4dd; font-size:20px; font-weight:500; line-height:1.5; max-width:56ch; }
-.igf-form-success p.muted{ color:#6b6b6b; font-size:18px; }
+.igf-form-success p.muted{ color:#8a8a8a; font-size:18px; }
 </style>
 
 <script>
@@ -296,11 +297,11 @@ IGF.mountApplyForm = function (container, source) {
         '<div class="igf-form-panel-head"><span class="igf-form-step-num">01</span><h2 class="igf-form-step-title">Who you are</h2></div>' +
         '<div class="igf-two">' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-name">Full name</label>' +
-            '<input class="igf-input" id="igf-name" type="text" placeholder="First and last"></div>' +
+            '<input class="igf-input" id="igf-name" type="text" autocomplete="name" placeholder="First and last"></div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-email">Email</label>' +
-            '<input class="igf-input" id="igf-email" type="email" placeholder="you@example.com"></div>' +
+            '<input class="igf-input" id="igf-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-phone">Phone</label>' +
-            '<input class="igf-input" id="igf-phone" type="tel" placeholder="(561) 000-0000"></div>' +
+            '<input class="igf-input" id="igf-phone" type="tel" autocomplete="tel" placeholder="(561) 000-0000"></div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-format">How you want to train</label>' +
             '<select class="igf-select" id="igf-format">' +
               '<option value="">Choose one</option>' +
@@ -367,9 +368,9 @@ IGF.mountApplyForm = function (container, source) {
           '<div>' +
             '<div class="igf-field-label" style="margin-bottom:12px">How committed are you, honestly?</div>' +
             '<div class="igf-commit-list">' +
-              '<button type="button" class="igf-commit-btn" data-igf-commit="All in"><span>All in. I\'ll do the boring work and I\'ll show up when it isn\'t fun.</span><span class="igf-commit-badge">Selected</span></button>' +
-              '<button type="button" class="igf-commit-btn" data-igf-commit="Committed but busy"><span>Committed, but life is busy and I\'ll need the plan to be realistic.</span><span class="igf-commit-badge">Selected</span></button>' +
-              '<button type="button" class="igf-commit-btn" data-igf-commit="Curious"><span>Curious. I want to know what this involves before I commit to anything.</span><span class="igf-commit-badge">Selected</span></button>' +
+              '<button type="button" class="igf-commit-btn" data-igf-commit="All in" aria-pressed="false"><span>All in. I\'ll do the boring work and I\'ll show up when it isn\'t fun.</span><span class="igf-commit-badge">Selected</span></button>' +
+              '<button type="button" class="igf-commit-btn" data-igf-commit="Committed but busy" aria-pressed="false"><span>Committed, but life is busy and I\'ll need the plan to be realistic.</span><span class="igf-commit-badge">Selected</span></button>' +
+              '<button type="button" class="igf-commit-btn" data-igf-commit="Curious" aria-pressed="false"><span>Curious. I want to know what this involves before I commit to anything.</span><span class="igf-commit-badge">Selected</span></button>' +
             '</div>' +
           '</div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-ref">How did you find us?</label>' +
@@ -381,7 +382,7 @@ IGF.mountApplyForm = function (container, source) {
       '<div class="igf-hp" aria-hidden="true"><label for="igf-website">Website</label>' +
         '<input id="igf-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>' +
       '<div class="igf-form-foot">' +
-        '<div class="igf-form-error" data-igf-error></div>' +
+        '<div class="igf-form-error" data-igf-error role="alert" aria-live="assertive"></div>' +
         '<button type="button" class="igf-submit-btn" data-igf-submit>Submit application</button>' +
         '<p class="igf-form-footnote">A real person reads every application. You\'ll hear back within two business days either way — including if the answer is no.</p>' +
       '</div>' +
@@ -404,19 +405,33 @@ IGF.mountApplyForm = function (container, source) {
   commitBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.commitment = btn.getAttribute('data-igf-commit');
-      commitBtns.forEach(function (b) { b.classList.toggle('is-selected', b === btn); });
+      commitBtns.forEach(function (b) {
+        b.classList.toggle('is-selected', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
     });
   });
 
   function val(id) { return container.querySelector('#' + id).value; }
 
-  function showError(msg) {
+  var lastInvalid = null;
+  function showError(msg, fieldId) {
     errorEl.textContent = msg;
     errorEl.classList.add('is-visible');
+    if (lastInvalid) lastInvalid.removeAttribute('aria-invalid');
+    lastInvalid = null;
+    var field = fieldId === 'commit' ? commitBtns[0] : (fieldId ? container.querySelector('#' + fieldId) : null);
+    if (field) {
+      if (fieldId !== 'commit') { field.setAttribute('aria-invalid', 'true'); lastInvalid = field; }
+      // Jump to the field that needs fixing so nobody hunts through a long form.
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: 'center' });
+    }
   }
   function clearError() {
     errorEl.textContent = '';
     errorEl.classList.remove('is-visible');
+    if (lastInvalid) { lastInvalid.removeAttribute('aria-invalid'); lastInvalid = null; }
   }
 
   submitBtn.addEventListener('click', function (e) {
@@ -435,17 +450,18 @@ IGF.mountApplyForm = function (container, source) {
     state.investment = val('igf-invest');
     state.referral = val('igf-ref');
 
-    if (!state.fullName.trim()) return showError('We need your name.');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email.trim())) return showError('That email address will not work.');
-    if (!state.format) return showError('Pick how you want to train — in person, hybrid, or online.');
-    if (state.situation.trim().length < 25) return showError('Tell us more about what is going on. A sentence or two is not enough to go on.');
-    if (!state.timeline) return showError('Let us know when you want to start.');
-    if (!state.investment) return showError('Answer the investment question. It saves us both time.');
-    if (!state.commitment) return showError('Pick a commitment level. Honestly, not aspirationally.');
+    if (!state.fullName.trim()) return showError('We need your name.', 'igf-name');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email.trim())) return showError('That email address will not work.', 'igf-email');
+    if (!state.format) return showError('Pick how you want to train — in person, hybrid, or online.', 'igf-format');
+    if (state.situation.trim().length < 25) return showError('Tell us more about what is going on. A sentence or two is not enough to go on.', 'igf-situation');
+    if (!state.timeline) return showError('Let us know when you want to start.', 'igf-when');
+    if (!state.investment) return showError('Answer the investment question. It saves us both time.', 'igf-invest');
+    if (!state.commitment) return showError('Pick a commitment level. Honestly, not aspirationally.', 'commit');
 
     clearError();
 
     state.sending = true;
+    var submitLabel = submitBtn.textContent;
     submitBtn.textContent = 'Sending…';
 
     var finish = function () {
@@ -477,7 +493,14 @@ IGF.mountApplyForm = function (container, source) {
     )).then(function () {
       if (window.gtag) { gtag('event', 'conversion', {'send_to': 'AW-594857657/o00jCNmMr7oZELmd05sC'}); }
       finish();
-    }).catch(finish);
+    }).catch(function () {
+      // The request never left the phone (no signal, flaky Wi-Fi). Keep every
+      // answer on screen and let them try again, instead of a thank-you screen
+      // for an application nobody received.
+      state.sending = false;
+      submitBtn.textContent = submitLabel;
+      showError('Your application did not send. Check your connection and tap Submit again. Your answers are still here.');
+    });
   });
 };
 </script>
