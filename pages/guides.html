@@ -49,7 +49,7 @@
 .igf-eyebrow-bar--tan{ background:#d4b896; }
 .igf-eyebrow-label{ color:#d4b896; font-size:14px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; }
 .igf-eyebrow-label--lg{ font-size:20px; }
-.igf-eyebrow-label--red{ color:#8b1a1a; }
+.igf-eyebrow-label--red{ color:#e04a3f; }
 
 /* ---- headings ---- */
 .igf-h1{ margin:0; font-weight:900; line-height:0.9; letter-spacing:-0.02em; text-transform:uppercase; color:#fff; font-size:clamp(52px,8.4vw,116px); }
@@ -81,7 +81,7 @@
 .igf-nav-desktop{ display:flex; align-items:center; gap:34px; }
 .igf-nav-link{ display:block; padding:6px 0; color:#fff; font-size:16px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border-bottom:2px solid transparent; }
 .igf-nav-link:hover{ color:#d4b896; border-bottom-color:#d4b896; }
-.igf-nav-apply{ background:#8b1a1a; color:#fff; padding:13px 24px; font-size:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; transition:background 120ms cubic-bezier(.2,0,0,1); }
+.igf-nav-apply{ background:#8b1a1a; color:#fff; display:inline-flex; align-items:center; min-height:44px; padding:13px 24px; font-size:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-nav-apply:hover{ background:#a82323; color:#fff; }
 .igf-nav-apply:active{ background:#6d1313; }
 .igf-burger{ display:none; align-items:center; justify-content:center; width:48px; height:48px; background:transparent; border:1px solid #2a2a2a; color:#fff; padding:0; }
@@ -99,15 +99,18 @@
 .igf-foot-grid{ display:grid; grid-template-columns:1.6fr 1fr 1.2fr; gap:48px; align-items:start; }
 .igf-foot-brand p{ margin:0; max-width:320px; color:#9a9a9a; font-size:17px; font-weight:500; line-height:1.5; }
 .igf-foot-col{ display:flex; flex-direction:column; gap:14px; }
+.igf-foot-col .igf-foot-link{ padding:10px 0; margin:-10px 0; }
+.igf a:focus-visible, .igf button:focus-visible, .igf input:focus-visible, .igf select:focus-visible, .igf textarea:focus-visible{ outline:3px solid #d4b896; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce){ .igf *, .igf *::before, .igf *::after{ transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 .igf-foot-head{ color:#d4b896; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
 .igf-foot-link{ color:#e8e4dd; font-size:17px; font-weight:600; }
 .igf-foot-link:hover{ color:#d4b896; }
 .igf-foot-apply{ margin-top:8px; display:block; text-align:center; border:2px solid #fff; color:#fff; padding:14px 20px; font-size:15px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; }
 .igf-foot-apply:hover{ background:#fff; color:#000; }
 .igf-foot-bottom{ margin-top:56px; padding-top:24px; border-top:1px solid #1c1c1c; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
-.igf-foot-copy{ color:#6b6b6b; font-size:14px; font-weight:500; letter-spacing:0.04em; }
-.igf-foot-tag{ color:#6b6b6b; font-size:14px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
-.igf-foot-tag span{ color:#8b1a1a; }
+.igf-foot-copy{ color:#8f8f8f; font-size:14px; font-weight:500; letter-spacing:0.04em; }
+.igf-foot-tag{ color:#8f8f8f; font-size:14px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
+.igf-foot-tag span{ color:#e04a3f; }
 @media (max-width:960px){ .igf-foot-grid{ grid-template-columns:1fr 1fr; } }
 @media (max-width:620px){ .igf-foot-grid{ grid-template-columns:1fr; } }
 </style>
@@ -146,7 +149,7 @@
   <!-- ============================ NAV ============================ -->
   <header class="igf-header" data-igf-nav>
     <div class="igf-header-row">
-      <a href="/" class="igf-logo"><img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=500w" alt="Iron Gang Fitness"></a>
+      <a href="/" class="igf-logo"><img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=300w" alt="Iron Gang Fitness" width="300" height="150"></a>
       <nav class="igf-nav-desktop">
         <a href="/apply" class="igf-nav-apply">Apply</a>
       </nav>
@@ -182,7 +185,7 @@
     <div class="igf-wrap">
       <div class="igf-foot-grid">
         <div class="igf-foot-brand" style="display:flex;flex-direction:column;gap:20px">
-          <img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=500w" alt="Iron Gang Fitness" style="height:62px;width:auto;display:block;align-self:flex-start">
+          <img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=300w" alt="Iron Gang Fitness" width="300" height="150" loading="lazy" style="height:62px;width:auto;display:block;align-self:flex-start">
           <p>Science-based strength coaching for people who have been told to just rest it. We rebuild beat-up bodies so they can train like athletes again.</p>
         </div>
         <div class="igf-foot-col">

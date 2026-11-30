@@ -59,7 +59,7 @@
 .igf-eyebrow-bar--tan{ background:#d4b896; }
 .igf-eyebrow-label{ color:#d4b896; font-size:14px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; }
 .igf-eyebrow-label--lg{ font-size:20px; }
-.igf-eyebrow-label--red{ color:#8b1a1a; }
+.igf-eyebrow-label--red{ color:#e04a3f; }
 
 /* ---- headings ---- */
 .igf-h1{ margin:0; font-weight:900; line-height:0.9; letter-spacing:-0.02em; text-transform:uppercase; color:#fff; font-size:clamp(52px,8.4vw,116px); }
@@ -91,7 +91,7 @@
 .igf-nav-desktop{ display:flex; align-items:center; gap:34px; }
 .igf-nav-link{ display:block; padding:6px 0; color:#fff; font-size:16px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border-bottom:2px solid transparent; }
 .igf-nav-link:hover{ color:#d4b896; border-bottom-color:#d4b896; }
-.igf-nav-apply{ background:#8b1a1a; color:#fff; padding:13px 24px; font-size:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; transition:background 120ms cubic-bezier(.2,0,0,1); }
+.igf-nav-apply{ background:#8b1a1a; color:#fff; display:inline-flex; align-items:center; min-height:44px; padding:13px 24px; font-size:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-nav-apply:hover{ background:#a82323; color:#fff; }
 .igf-nav-apply:active{ background:#6d1313; }
 .igf-burger{ display:none; align-items:center; justify-content:center; width:48px; height:48px; background:transparent; border:1px solid #2a2a2a; color:#fff; padding:0; }
@@ -109,15 +109,18 @@
 .igf-foot-grid{ display:grid; grid-template-columns:1.6fr 1fr 1.2fr; gap:48px; align-items:start; }
 .igf-foot-brand p{ margin:0; max-width:320px; color:#9a9a9a; font-size:17px; font-weight:500; line-height:1.5; }
 .igf-foot-col{ display:flex; flex-direction:column; gap:14px; }
+.igf-foot-col .igf-foot-link{ padding:10px 0; margin:-10px 0; }
+.igf a:focus-visible, .igf button:focus-visible, .igf input:focus-visible, .igf select:focus-visible, .igf textarea:focus-visible{ outline:3px solid #d4b896; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce){ .igf *, .igf *::before, .igf *::after{ transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 .igf-foot-head{ color:#d4b896; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
 .igf-foot-link{ color:#e8e4dd; font-size:17px; font-weight:600; }
 .igf-foot-link:hover{ color:#d4b896; }
 .igf-foot-apply{ margin-top:8px; display:block; text-align:center; border:2px solid #fff; color:#fff; padding:14px 20px; font-size:15px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; }
 .igf-foot-apply:hover{ background:#fff; color:#000; }
 .igf-foot-bottom{ margin-top:56px; padding-top:24px; border-top:1px solid #1c1c1c; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
-.igf-foot-copy{ color:#6b6b6b; font-size:14px; font-weight:500; letter-spacing:0.04em; }
-.igf-foot-tag{ color:#6b6b6b; font-size:14px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
-.igf-foot-tag span{ color:#8b1a1a; }
+.igf-foot-copy{ color:#8f8f8f; font-size:14px; font-weight:500; letter-spacing:0.04em; }
+.igf-foot-tag{ color:#8f8f8f; font-size:14px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; }
+.igf-foot-tag span{ color:#e04a3f; }
 @media (max-width:960px){ .igf-foot-grid{ grid-template-columns:1fr 1fr; } }
 @media (max-width:620px){ .igf-foot-grid{ grid-template-columns:1fr; } }
 
@@ -144,7 +147,7 @@
 /* ---- guide grid cards ---- */
 .igf-guide-card{ display:flex; flex-direction:column; justify-content:space-between; gap:40px; background:#0a0a0a; padding:36px 30px 30px; min-height:340px; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-guide-card:hover{ background:#1c1c1c; }
-.igf-guide-num{ color:#8b1a1a; font-size:13px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; }
+.igf-guide-num{ color:#e04a3f; font-size:13px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; }
 .igf-guide-title{ margin:14px 0 0; color:#fff; font-size:38px; font-weight:900; line-height:0.95; letter-spacing:-0.01em; text-transform:uppercase; }
 .igf-guide-copy{ margin:14px 0 0; color:#9a9a9a; font-size:18px; font-weight:500; line-height:1.45; }
 .igf-guide-cta{ color:#d4b896; font-size:15px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; }
@@ -152,7 +155,7 @@
 /* ---- method steps ---- */
 .igf-method-list{ display:flex; flex-direction:column; gap:2px; background:#000; }
 .igf-method-step{ background:#fff; padding:32px; border-left:6px solid #8b1a1a; }
-.igf-method-num{ color:#8b1a1a; font-size:20px; font-weight:900; letter-spacing:0.1em; }
+.igf-method-num{ color:#e04a3f; font-size:20px; font-weight:900; letter-spacing:0.1em; }
 .igf-method-title{ font-size:32px; }
 .igf-method-copy{ margin:12px 0 0; color:#3d3d3d; font-size:18px; font-weight:500; line-height:1.5; }
 
@@ -163,14 +166,14 @@
 .igf-fit-row--red{ border-left:6px solid #8b1a1a; }
 .igf-fit-num{ font-size:18px; font-weight:900; letter-spacing:0.1em; flex:0 0 auto; }
 .igf-fit-num--tan{ color:#d4b896; }
-.igf-fit-num--red{ color:#8b1a1a; }
+.igf-fit-num--red{ color:#e04a3f; }
 .igf-fit-copy{ margin:0; font-size:18px; font-weight:500; line-height:1.5; }
 .igf-fit-copy--light{ color:#e8e4dd; }
 .igf-fit-copy--muted{ color:#9a9a9a; }
 
 /* ---- ways to train / coach cards ---- */
 .igf-tier-card{ background:#0a0a0a; padding:38px 32px; display:flex; flex-direction:column; gap:18px; }
-.igf-tier-kicker{ color:#8b1a1a; font-size:18px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; }
+.igf-tier-kicker{ color:#e04a3f; font-size:18px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; }
 .igf-tier-title{ margin:0; color:#fff; font-size:36px; font-weight:900; line-height:0.95; text-transform:uppercase; }
 .igf-tier-copy{ margin:0; color:#9a9a9a; font-size:18px; font-weight:500; line-height:1.5; }
 
@@ -192,18 +195,18 @@
 .igf-proof-triangle{ display:block; width:0; height:0; border-left:24px solid #fff; border-top:15px solid transparent; border-bottom:15px solid transparent; margin-left:6px; }
 .igf-proof-label{ position:absolute; left:16px; bottom:16px; color:#d4b896; font-size:13px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; }
 .igf-proof-caption{ padding:22px 24px; color:#9a9a9a; font-size:16px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; }
-.igf-cred-link{ color:#d4b896; text-decoration:none; border-bottom:2px solid #8b1a1a; padding-bottom:2px; }
+.igf-cred-link{ color:#d4b896; text-decoration:none; border-bottom:2px solid #8b1a1a; padding-bottom:2px; display:inline-block; padding-top:11px; padding-bottom:9px; margin-top:-11px; }
 .igf-cred-link:hover{ color:#e3cdae; border-bottom-color:#a82323; }
 
 /* ---- apply form ---- */
 .igf-form-stack{ display:flex; flex-direction:column; gap:2px; background:#2a2a2a; border:1px solid #2a2a2a; }
 .igf-form-panel{ background:#0a0a0a; padding:40px 34px; }
 .igf-form-panel-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:26px; }
-.igf-form-step-num{ color:#8b1a1a; font-size:15px; font-weight:900; letter-spacing:0.16em; }
+.igf-form-step-num{ color:#e04a3f; font-size:15px; font-weight:900; letter-spacing:0.16em; }
 .igf-form-step-title{ margin:0; color:#fff; font-size:30px; font-weight:900; letter-spacing:0.01em; text-transform:uppercase; }
 .igf-field{ display:flex; flex-direction:column; }
 .igf-field-label{ display:block; margin-bottom:8px; color:#d4b896; font-size:16px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; }
-.igf-field-hint{ margin:0 0 10px; color:#6b6b6b; font-size:16px; font-weight:500; line-height:1.4; }
+.igf-field-hint{ margin:0 0 10px; color:#8f8f8f; font-size:16px; font-weight:500; line-height:1.4; }
 .igf-input, .igf-select, .igf-textarea{ width:100%; background:#000; border:1px solid #2a2a2a; color:#fff; font-size:19px; font-weight:500; padding:15px; }
 .igf-textarea{ font-size:18px; line-height:1.5; resize:vertical; }
 .igf-input:focus, .igf-select:focus, .igf-textarea:focus{ outline:2px solid #d4b896; outline-offset:2px; border-color:#d4b896; }
@@ -220,12 +223,12 @@
 .igf-submit-btn{ border:0; background:#8b1a1a; color:#fff; padding:24px; font-size:21px; font-weight:900; letter-spacing:0.1em; text-transform:uppercase; box-shadow:7px 7px 0 0 #d4b896; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-submit-btn:hover{ background:#a82323; }
 .igf-submit-btn:active{ background:#6d1313; transform:translate(2px,2px); box-shadow:5px 5px 0 0 #d4b896; }
-.igf-form-footnote{ margin:0; color:#6b6b6b; font-size:16px; font-weight:500; line-height:1.45; }
+.igf-form-footnote{ margin:0; color:#8f8f8f; font-size:16px; font-weight:500; line-height:1.45; }
 .igf-form-success{ display:none; border:1px solid #2a2a2a; border-top:4px solid #8b1a1a; background:#0a0a0a; padding:56px 40px; flex-direction:column; align-items:flex-start; gap:20px; }
 .igf-form-success.is-visible{ display:flex; }
 .igf-form-success h2{ margin:0; color:#fff; font-size:clamp(38px,5.4vw,68px); font-weight:900; line-height:0.92; letter-spacing:-0.02em; text-transform:uppercase; }
 .igf-form-success p{ margin:0; color:#e8e4dd; font-size:20px; font-weight:500; line-height:1.5; max-width:56ch; }
-.igf-form-success p.muted{ color:#6b6b6b; font-size:18px; }
+.igf-form-success p.muted{ color:#8f8f8f; font-size:18px; }
 </style>
 
 <script>
@@ -487,7 +490,7 @@ IGF.mountApplyForm = function (container, source) {
   <!-- ============================ NAV ============================ -->
   <header class="igf-header" data-igf-nav>
     <div class="igf-header-row">
-      <a href="/" class="igf-logo"><img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=500w" alt="Iron Gang Fitness"></a>
+      <a href="/" class="igf-logo"><img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=300w" alt="Iron Gang Fitness" width="300" height="150"></a>
       <nav class="igf-nav-desktop">
         <a href="/apply" class="igf-nav-apply">Apply</a>
       </nav>
@@ -513,7 +516,7 @@ IGF.mountApplyForm = function (container, source) {
     <div class="igf-wrap">
       <div class="igf-foot-grid">
         <div class="igf-foot-brand" style="display:flex;flex-direction:column;gap:20px">
-          <img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=500w" alt="Iron Gang Fitness" style="height:62px;width:auto;display:block;align-self:flex-start">
+          <img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=300w" alt="Iron Gang Fitness" width="300" height="150" loading="lazy" style="height:62px;width:auto;display:block;align-self:flex-start">
           <p>Science-based strength coaching for people who have been told to just rest it. We rebuild beat-up bodies so they can train like athletes again.</p>
         </div>
         <div class="igf-foot-col">
