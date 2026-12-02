@@ -1,0 +1,26 @@
+# Weekly check that irongangfit.com still works: every page loads its code, the forms are still wired to
+# MailerLite and Google Ads, and the free guides open. Read-only: it never submits a form, and it blocks
+# Google Ads, Analytics and MailerLite while it looks, so it never counts a visit or a conversion.
+# If anything fails, the run fails and GitHub emails the account that owns this repo.
+# Run it by hand: GitHub > Actions > "Live site check" > Run workflow. Details: tools/live-check.mjs
+name: Live site check
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'   # Mondays 12:00 UTC (7 am Eastern in winter, 8 am in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the live site
+        run: node tools/live-check.mjs

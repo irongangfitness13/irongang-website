@@ -19,6 +19,7 @@ snippet per page that loads it.
 - `loader.js` — fetches `pages/<name>.html` into `<div data-igf-page="<name>">` and re-runs its scripts in order
 - `squarespace/` — exactly what is pasted into Squarespace (only changes if a page is added)
 - `test/` — local test pages; they stub `gtag` and MailerLite so tests never count conversions or submit leads
+- `tools/live-check.mjs` + `.github/workflows/live-check.yml` — weekly read-only check of the live site (Mondays; GitHub emails on failure). Run by hand: `node tools/live-check.mjs`. Add new pages to its PAGES list.
 - `archive/` — snapshots of code before changes
 
 ## Publishing a change
