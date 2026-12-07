@@ -229,6 +229,30 @@
 .igf-form-success h2{ margin:0; color:#fff; font-size:clamp(38px,5.4vw,68px); font-weight:900; line-height:0.92; letter-spacing:-0.02em; text-transform:uppercase; }
 .igf-form-success p{ margin:0; color:#e8e4dd; font-size:20px; font-weight:500; line-height:1.5; max-width:56ch; }
 .igf-form-success p.muted{ color:#8f8f8f; font-size:18px; }
+
+/* ---- offer, next steps, questions, trial ---- */
+.igf-next{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:#2a2a2a; border:1px solid #2a2a2a; margin-top:44px; }
+@media (max-width:760px){ .igf-next{ grid-template-columns:1fr; } }
+.igf-next-step{ background:#0a0a0a; padding:26px 24px; }
+.igf-next-num{ color:#e04a3f; font-size:15px; font-weight:900; letter-spacing:0.16em; }
+.igf-next-title{ margin:8px 0 0; color:#fff; font-size:24px; font-weight:900; line-height:1; text-transform:uppercase; }
+.igf-next-copy{ margin:10px 0 0; color:#9a9a9a; font-size:17px; font-weight:500; line-height:1.45; }
+.igf-proof-strip{ display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:28px; color:#e8e4dd; font-size:15px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+.igf-proof-strip span::before{ content:''; display:inline-block; width:8px; height:8px; background:#8b1a1a; margin-right:10px; vertical-align:middle; }
+.igf-get-list{ display:flex; flex-direction:column; gap:2px; background:#2a2a2a; border:1px solid #2a2a2a; }
+.igf-get-row{ background:#0a0a0a; padding:22px 26px; border-left:6px solid #d4b896; }
+.igf-get-row h3{ margin:0; color:#fff; font-size:24px; font-weight:900; text-transform:uppercase; }
+.igf-get-row p{ margin:8px 0 0; color:#9a9a9a; font-size:17px; font-weight:500; line-height:1.45; }
+.igf-faq{ border-top:1px solid #2a2a2a; }
+.igf-faq details{ border-bottom:1px solid #2a2a2a; }
+.igf-faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:44px; padding:20px 0; color:#fff; font-size:22px; font-weight:800; letter-spacing:0.02em; text-transform:uppercase; }
+.igf-faq summary::-webkit-details-marker{ display:none; }
+.igf-faq summary::after{ content:'+'; color:#d4b896; font-size:28px; font-weight:900; flex:0 0 auto; }
+.igf-faq details[open] summary::after{ content:'\2212'; }
+.igf-faq details p{ margin:0 0 22px; max-width:62ch; color:#c9c4bd; font-size:18px; font-weight:500; line-height:1.5; }
+.igf-guarantee{ margin-top:40px; border:2px solid #d4b896; padding:30px 28px; }
+.igf-guarantee h3{ margin:0; color:#d4b896; font-size:26px; font-weight:900; text-transform:uppercase; }
+.igf-guarantee p{ margin:10px 0 0; color:#e8e4dd; font-size:18px; font-weight:500; line-height:1.5; max-width:62ch; }
 </style>
 
 <script>
@@ -525,6 +549,45 @@ IGF.mountApplyForm = function (container, source) {
       <div class="igf-eyebrow"><span class="igf-eyebrow-bar igf-eyebrow-bar--red"></span><span class="igf-eyebrow-label">Application</span></div>
       <h1 class="igf-h1" style="font-size:clamp(46px,7vw,92px);max-width:16ch">Tell us what's actually going on</h1>
       <p class="igf-body" style="margin:24px 0 0;max-width:58ch">No discovery call, no calendar link, no forty-minute conversation that turns out to be a sales pitch. You write it down, we read it, and you get a straight answer within two business days.</p>
+      <div class="igf-proof-strip"><span>17 years coaching</span><span>M.S. Exercise Science</span><span>Pre-Script L1 and L2</span><span><a href="https://www.google.com/maps?cid=16410730779411303378" target="_blank" rel="noopener" class="igf-cred-link" style="font-size:15px;letter-spacing:0.12em">30+ five-star Google reviews</a></span></div>
+      <div class="igf-next">
+        <div class="igf-next-step"><div class="igf-next-num">01</div><h2 class="igf-next-title">You apply</h2><p class="igf-next-copy">About four minutes. Tell us what hurts, what you've tried and how much time you've got.</p></div>
+        <div class="igf-next-step"><div class="igf-next-num">02</div><h2 class="igf-next-title">Josh reads it</h2><p class="igf-next-copy">Himself. Within two business days you get one of three answers: yes, not yet, or someone better to see first.</p></div>
+        <div class="igf-next-step"><div class="igf-next-num">03</div><h2 class="igf-next-title">We assess first</h2><p class="igf-next-copy">If it's a yes, we test how you move before a single set gets written. No program off a shelf.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WHAT YOU GET + QUESTIONS + TRIAL ============================ -->
+  <section style="background:#000;border-bottom:1px solid #2a2a2a;padding:72px 24px">
+    <div class="igf-stack igf-stack-2" style="max-width:1080px;margin:0 auto">
+      <div>
+        <div class="igf-eyebrow"><span class="igf-eyebrow-bar igf-eyebrow-bar--tan"></span><span class="igf-eyebrow-label">What you get</span></div>
+        <h2 class="igf-h2" style="font-size:clamp(36px,4.4vw,56px)">Coaching built for the body you have now</h2>
+        <p class="igf-body igf-body--muted" style="margin:20px 0 28px;font-size:18px">We can't fix what happened ten years ago. We can work with what's happening now.</p>
+        <div class="igf-get-list">
+          <div class="igf-get-row"><h3>An assessment, not a guess</h3><p>Joint by joint, under load. We find the position that's causing the problem before we pick a single exercise.</p></div>
+          <div class="igf-get-row"><h3>A plan written for you</h3><p>Built around your injury history, your schedule and the days you can actually train. Four deliberate exercises beat a hundred random ones.</p></div>
+          <div class="igf-get-row"><h3>Coaching on every rep</h3><p>In person, Josh is on the floor with you. Online, you film your sets and get them reviewed before your next session.</p></div>
+          <div class="igf-get-row"><h3>A plan that changes when you do</h3><p>Weekly check-ins. When something flares up, we change the exercise, not the goal.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="igf-eyebrow"><span class="igf-eyebrow-bar igf-eyebrow-bar--red"></span><span class="igf-eyebrow-label">Before you apply</span></div>
+        <h2 class="igf-h2" style="font-size:clamp(36px,4.4vw,56px)">Straight answers to the usual questions</h2>
+        <div class="igf-faq" style="margin-top:28px">
+          <details><summary>What does it cost?</summary><p>It depends on the format: in person, hybrid or online. If you're accepted, the exact number is in our reply, before you commit to anything. It isn't the cheap option, and we won't pretend it is.</p></details>
+          <details><summary>Do I have to live in Boca Raton?</summary><p>For in-person and hybrid, yes. We train out of Elev8tion Fitness. Online works if you already know your way around a gym and will film your sets. If that isn't you yet, we'll say so in the reply.</p></details>
+          <details><summary>I already did physical therapy. Is this the same?</summary><p>No. Josh is a coach, not a doctor or a physical therapist. If something needs a medical look, we'll send you to one first. This is for the part after: getting back to training hard.</p></details>
+          <details><summary>What if I'm not a fit?</summary><p>We tell you, and we point you to someone who is. You won't get a sales call either way.</p></details>
+          <details><summary>How much time does it take?</summary><p>It depends on your goal and how you train. Most people train two to four days a week. Twenty focused minutes beat two distracted hours.</p></details>
+        </div>
+        <div class="igf-guarantee">
+          <h3>Try it before you commit</h3>
+          <p><strong style="color:#fff">In person:</strong> start with a three-session trial. Come in, get assessed, train with Josh. If after the third session you don't want to keep going, tell us and we'll refund all three.</p>
+          <p><strong style="color:#fff">Hybrid:</strong> start with the assessment. If you don't want to keep going after it, tell us and we'll refund it.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -565,6 +628,7 @@ IGF.mountApplyForm = function (container, source) {
   IGF.initNav(document.getElementById('igf-apply-root'));
   IGF.mountApplyForm(document.getElementById('igf-apply-form'), 'website-apply');
 </script>
+
 
 <script>
 /* Full-width fix: measures where the Code Block actually sits and
