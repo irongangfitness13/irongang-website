@@ -90,6 +90,7 @@
 .igf-logo img{ height:46px; width:auto; display:block; }
 .igf-nav-desktop{ display:flex; align-items:center; gap:34px; }
 .igf-nav-link{ display:block; padding:6px 0; color:#fff; font-size:16px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border-bottom:2px solid transparent; }
+@media (max-width:480px){ .igf-nav-desktop{ gap:16px; } .igf-nav-desktop .igf-nav-link{ font-size:14px; letter-spacing:0.06em; padding:12px 0; } }
 .igf-nav-link:hover{ color:#d4b896; border-bottom-color:#d4b896; }
 .igf-nav-apply{ background:#8b1a1a; color:#fff; display:inline-flex; align-items:center; min-height:44px; padding:13px 24px; font-size:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-nav-apply:hover{ background:#a82323; color:#fff; }
@@ -418,8 +419,11 @@ IGF.mountApplyForm = function (container, source) {
       '<div class="igf-eyebrow-label">Application received</div>' +
       '<h2>That\'s it. We\'ve got it.</h2>' +
       '<p data-igf-sent-name></p>' +
-      '<p class="muted">In the meantime, see what training here actually looks like.</p>' +
-      '<a href="https://www.instagram.com/irongangfitness" target="_blank" rel="noopener" class="igf-btn igf-btn--tan" style="margin-top:8px">Follow on Instagram</a>' +
+      '<p class="muted">While you wait, grab a free guide or see what training here actually looks like.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">' +
+        '<a href="/guides" class="igf-btn igf-btn--tan">Get a free guide</a>' +
+        '<a href="https://www.instagram.com/irongangfitness" target="_blank" rel="noopener" class="igf-btn igf-btn--outline-white">Follow on Instagram</a>' +
+      '</div>' +
     '</div>';
 
   var notSentEl = container.querySelector('[data-igf-form-notSent]');
@@ -538,6 +542,7 @@ IGF.mountApplyForm = function (container, source) {
     <div class="igf-header-row">
       <a href="/" class="igf-logo"><img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=300w" alt="Iron Gang Fitness" width="300" height="150"></a>
       <nav class="igf-nav-desktop">
+        <a href="/guides" class="igf-nav-link">Free guides</a>
         <a href="/apply" class="igf-nav-apply">Apply</a>
       </nav>
     </div>
@@ -607,6 +612,11 @@ IGF.mountApplyForm = function (container, source) {
         <div class="igf-foot-col">
           <div class="igf-foot-head">Site</div>
           <a href="/" class="igf-foot-link">Home</a>
+          <a href="/apply" class="igf-foot-link">Apply</a>
+          <a href="/guides" class="igf-foot-link">Free Guides</a>
+          <a href="/kgp" class="igf-foot-link">Golf Performance</a>
+          <a href="/merch" class="igf-foot-link">Merch</a>
+          <a href="/contact" class="igf-foot-link">Contact</a>
         </div>
         <div class="igf-foot-col">
           <div class="igf-foot-head">Find Us</div>
@@ -626,7 +636,12 @@ IGF.mountApplyForm = function (container, source) {
 </div>
 <script>
   IGF.initNav(document.getElementById('igf-apply-root'));
-  IGF.mountApplyForm(document.getElementById('igf-apply-form'), 'website-apply');
+  /* Tag each lead with where it came from: ?utm_source=vcard becomes "website-apply-vcard". */
+  (function () {
+    var src = 'website-apply', m = /[?&]utm_source=([^&#]*)/.exec(location.search);
+    if (m) { var tag = decodeURIComponent(m[1].replace(/\+/g, ' ')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); if (tag) src += '-' + tag; }
+    IGF.mountApplyForm(document.getElementById('igf-apply-form'), src);
+  })();
 </script>
 
 

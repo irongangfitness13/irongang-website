@@ -101,6 +101,7 @@
 .igf-logo img{ height:46px; width:auto; display:block; }
 .igf-nav-desktop{ display:flex; align-items:center; gap:34px; }
 .igf-nav-link{ display:block; padding:6px 0; color:#fff; font-size:16px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border-bottom:2px solid transparent; }
+@media (max-width:480px){ .igf-nav-desktop{ gap:16px; } .igf-nav-desktop .igf-nav-link{ font-size:14px; letter-spacing:0.06em; padding:12px 0; } }
 .igf-nav-link:hover{ color:#d4b896; border-bottom-color:#d4b896; }
 .igf-nav-apply{ background:#8b1a1a; color:#fff; display:inline-flex; align-items:center; min-height:44px; padding:13px 24px; font-size:16px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; transition:background 120ms cubic-bezier(.2,0,0,1); }
 .igf-nav-apply:hover{ background:#a82323; color:#fff; }
@@ -486,6 +487,7 @@ IGF.mountApplyForm = function (container, source) {
     <div class="igf-header-row">
       <a href="/" class="igf-logo"><img src="https://images.squarespace-cdn.com/content/v1/6626bfc2221b6f7ad49c0f4d/1727a4fc-16aa-4f9c-a2eb-2516be9b825b/Iron+Gang+Logo+Banner.png?format=300w" alt="Iron Gang Fitness" width="300" height="150"></a>
       <nav class="igf-nav-desktop">
+        <a href="/guides" class="igf-nav-link">Free guides</a>
         <a href="/apply" class="igf-nav-apply">Apply</a>
       </nav>
     </div>
@@ -527,16 +529,16 @@ IGF.mountApplyForm = function (container, source) {
     <div class="igf-wrap">
       <div class="igf-eyebrow"><span class="igf-eyebrow-bar igf-eyebrow-bar--tan"></span><span class="igf-eyebrow-label igf-eyebrow-label--lg">Start here</span></div>
       <h2 class="igf-h2">Where does it hurt?</h2>
-      <p class="igf-body igf-body--muted" style="margin-top:22px;max-width:62ch">Pick the thing that's been bothering you and tell us what's going on. A real person reads every application, and you'll get a straight answer within two business days.</p>
+      <p class="igf-body igf-body--muted" style="margin-top:22px;max-width:62ch">Pick the thing that's been bothering you. Shoulders and low backs can start with a free guide. For anything else, tell us what's going on: a real person reads every application, and you'll get a straight answer within two business days.</p>
 
       <div class="igf-quad" style="margin-top:56px">
-        <a href="/apply" class="igf-guide-card">
+        <a href="https://app.irongangfit.com/shoulder?utm_source=website&amp;utm_medium=home_card" class="igf-guide-card">
           <div><div class="igf-guide-num">01</div><h3 class="igf-guide-title">Shoulders</h3><p class="igf-guide-copy">Pressing hurts, benching is off the table, and someone told you to stop overhead work forever.</p></div>
-          <div class="igf-guide-cta">Tell us about it →</div>
+          <div class="igf-guide-cta">Get the free shoulder guide →</div>
         </a>
-        <a href="/apply" class="igf-guide-card">
+        <a href="https://app.irongangfit.com/back?utm_source=website&amp;utm_medium=home_card" class="igf-guide-card">
           <div><div class="igf-guide-num">02</div><h3 class="igf-guide-title">Low back</h3><p class="igf-guide-copy">You brace for deadlifts the way most people brace for bad news. It tightens up by Wednesday.</p></div>
-          <div class="igf-guide-cta">Tell us about it →</div>
+          <div class="igf-guide-cta">Get the free low back guide →</div>
         </a>
         <a href="/apply" class="igf-guide-card">
           <div><div class="igf-guide-num">03</div><h3 class="igf-guide-title">Knees</h3><p class="igf-guide-copy">Squats got shallow, stairs got loud, and running is something you used to do.</p></div>
@@ -688,6 +690,8 @@ IGF.mountApplyForm = function (container, source) {
         <a href="/apply" class="igf-btn igf-btn--black-stamp">Start the application</a>
       </div>
       <p style="margin:22px 0 0;color:#e8e4dd;font-size:16px;font-weight:600;letter-spacing:0.06em">Takes about four minutes. Not a formality.</p>
+      <p style="margin:14px auto 0;max-width:56ch;color:#fff;font-size:18px;font-weight:500;line-height:1.5">Accepted for in-person training? Your first three sessions are a trial, and if you don't want to keep going after the third, we refund all three. Hybrid starts with a refundable assessment.</p>
+      <p style="margin:18px 0 0;font-size:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase"><a href="/guides" style="color:#fff;border-bottom:2px solid #fff;display:inline-block;padding:12px 0 4px">Not ready to apply? Start with a free guide</a></p>
     </div>
   </section>
 
@@ -702,6 +706,11 @@ IGF.mountApplyForm = function (container, source) {
         <div class="igf-foot-col">
           <div class="igf-foot-head">Site</div>
           <a href="/" class="igf-foot-link">Home</a>
+          <a href="/apply" class="igf-foot-link">Apply</a>
+          <a href="/guides" class="igf-foot-link">Free Guides</a>
+          <a href="/kgp" class="igf-foot-link">Golf Performance</a>
+          <a href="/merch" class="igf-foot-link">Merch</a>
+          <a href="/contact" class="igf-foot-link">Contact</a>
         </div>
         <div class="igf-foot-col">
           <div class="igf-foot-head">Find Us</div>
