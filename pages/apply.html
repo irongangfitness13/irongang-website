@@ -334,7 +334,6 @@ IGF.mountApplyForm = function (container, source) {
               '<option value="">Choose one</option>' +
               '<option value="In-person (Boca Raton)">In-person — Boca Raton</option>' +
               '<option value="Hybrid">Hybrid — in person + programming</option>' +
-              '<option value="Online">Online — fully remote</option>' +
               '<option value="Not sure">Not sure yet</option>' +
             '</select></div>' +
         '</div>' +
@@ -401,7 +400,7 @@ IGF.mountApplyForm = function (container, source) {
             '</div>' +
           '</div>' +
           '<div class="igf-field"><label class="igf-field-label" for="igf-ref">How did you find us?</label>' +
-            '<input class="igf-input" id="igf-ref" type="text" placeholder="Instagram, a card at the gym, someone sent me…"></div>' +
+            '<input class="igf-input" id="igf-ref" type="text" autocomplete="off" value="" placeholder="Instagram, a card at the gym, someone sent me…"></div>' +
         '</div>' +
       '</div>' +
 
@@ -482,7 +481,7 @@ IGF.mountApplyForm = function (container, source) {
 
     if (!state.fullName.trim()) return showError('We need your name.', 'igf-name');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email.trim())) return showError('That email address will not work.', 'igf-email');
-    if (!state.format) return showError('Pick how you want to train — in person, hybrid, or online.', 'igf-format');
+    if (!state.format) return showError('Pick how you want to train: in person or hybrid.', 'igf-format');
     if (state.situation.trim().length < 25) return showError('Tell us more about what is going on. A sentence or two is not enough to go on.', 'igf-situation');
     if (!state.timeline) return showError('Let us know when you want to start.', 'igf-when');
     if (!state.investment) return showError('Answer the investment question. It saves us both time.', 'igf-invest');
@@ -554,7 +553,7 @@ IGF.mountApplyForm = function (container, source) {
       <div class="igf-eyebrow"><span class="igf-eyebrow-bar igf-eyebrow-bar--red"></span><span class="igf-eyebrow-label">Application</span></div>
       <h1 class="igf-h1" style="font-size:clamp(46px,7vw,92px);max-width:16ch">Tell us what's actually going on</h1>
       <p class="igf-body" style="margin:24px 0 0;max-width:58ch">No discovery call, no calendar link, no forty-minute conversation that turns out to be a sales pitch. You write it down, we read it, and you get a straight answer within two business days.</p>
-      <div class="igf-proof-strip"><span>17 years coaching</span><span>M.S. Exercise Science</span><span>Pre-Script L1 and L2</span><span><a href="https://www.google.com/maps?cid=16410730779411303378" target="_blank" rel="noopener" class="igf-cred-link" style="font-size:15px;letter-spacing:0.12em">30+ five-star Google reviews</a></span></div>
+      <div class="igf-proof-strip"><span>Coaching since 2010</span><span>M.S. Exercise Science</span><span>Pre-Script L1 and L2</span><span><a href="https://www.google.com/maps?cid=16410730779411303378" target="_blank" rel="noopener" class="igf-cred-link" style="font-size:15px;letter-spacing:0.12em">30+ five-star Google reviews</a></span></div>
       <div class="igf-next">
         <div class="igf-next-step"><div class="igf-next-num">01</div><h2 class="igf-next-title">You apply</h2><p class="igf-next-copy">About four minutes. Tell us what hurts, what you've tried and how much time you've got.</p></div>
         <div class="igf-next-step"><div class="igf-next-num">02</div><h2 class="igf-next-title">Josh reads it</h2><p class="igf-next-copy">Himself. Within two business days you get one of three answers: yes, not yet, or someone better to see first.</p></div>
@@ -573,7 +572,7 @@ IGF.mountApplyForm = function (container, source) {
         <div class="igf-get-list">
           <div class="igf-get-row"><h3>An assessment, not a guess</h3><p>Joint by joint, under load. We find the position that's causing the problem before we pick a single exercise.</p></div>
           <div class="igf-get-row"><h3>A plan written for you</h3><p>Built around your injury history, your schedule and the days you can actually train. Four deliberate exercises beat a hundred random ones.</p></div>
-          <div class="igf-get-row"><h3>Coaching on every rep</h3><p>In person, Josh is on the floor with you. Online, you film your sets and get them reviewed before your next session.</p></div>
+          <div class="igf-get-row"><h3>Coaching on every rep</h3><p>In person, Josh is on the floor with you, watching every set.</p></div>
           <div class="igf-get-row"><h3>A plan that changes when you do</h3><p>Weekly check-ins. When something flares up, we change the exercise, not the goal.</p></div>
         </div>
       </div>
@@ -581,8 +580,8 @@ IGF.mountApplyForm = function (container, source) {
         <div class="igf-eyebrow"><span class="igf-eyebrow-bar igf-eyebrow-bar--red"></span><span class="igf-eyebrow-label">Before you apply</span></div>
         <h2 class="igf-h2" style="font-size:clamp(36px,4.4vw,56px)">Straight answers to the usual questions</h2>
         <div class="igf-faq" style="margin-top:28px">
-          <details><summary>What does it cost?</summary><p>It depends on the format: in person, hybrid or online. If you're accepted, the exact number is in our reply, before you commit to anything. It isn't the cheap option, and we won't pretend it is.</p></details>
-          <details><summary>Do I have to live in Boca Raton?</summary><p>For in-person and hybrid, yes. We train out of Elev8tion Fitness. Online works if you already know your way around a gym and will film your sets. If that isn't you yet, we'll say so in the reply.</p></details>
+          <details><summary>What does it cost?</summary><p>It depends on the format: in person or hybrid. If you're accepted, the exact number is in our reply, before you commit to anything. It isn't the cheap option, and we won't pretend it is.</p></details>
+          <details><summary>Do I have to live in Boca Raton?</summary><p>For in-person and hybrid, yes. We train out of Elev8tion Fitness.</p></details>
           <details><summary>I already did physical therapy. Is this the same?</summary><p>No. Josh is a coach, not a doctor or a physical therapist. If something needs a medical look, we'll send you to one first. This is for the part after: getting back to training hard.</p></details>
           <details><summary>What if I'm not a fit?</summary><p>We tell you, and we point you to someone who is. You won't get a sales call either way.</p></details>
           <details><summary>How much time does it take?</summary><p>It depends on your goal and how you train. Most people train two to four days a week. Twenty focused minutes beat two distracted hours.</p></details>
