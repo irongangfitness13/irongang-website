@@ -35,7 +35,7 @@ const PAGES = [
   { url: '/kgp-card', page: 'card',     marker: 'class="kgpc"',              probe: '.kgpc .kgpc-btn' },
 ];
 const FORMS = [
-  { page: 'apply', needs: ['forms/201874202245990065/subscribe', ADS_CONVERSION], what: 'Apply form posts to MailerLite and fires the Ads conversion' },
+  { page: 'apply', needs: ['forms/201874202245990065/subscribe', 'iron-gang-training.cloudfunctions.net/submitApplication', ADS_CONVERSION], what: 'Apply form posts to MailerLite and the app, and fires the Ads conversion' },
   { page: 'kgp',   needs: ['mlb2-47548792', 'forms/202204428617385712/subscribe', ADS_CONVERSION], what: 'KGP form posts to MailerLite and fires the Ads conversion' },
 ];
 const GUIDES = [
