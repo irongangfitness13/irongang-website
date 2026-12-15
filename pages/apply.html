@@ -373,7 +373,7 @@ IGF.mountApplyForm = function (container, source) {
 
       '<div class="igf-form-panel">' +
         '<div class="igf-form-panel-head" style="margin-bottom:10px"><span class="igf-form-step-num">03</span><h2 class="igf-form-step-title">Straight answers</h2></div>' +
-        '<p class="igf-field-hint" style="margin-bottom:26px;max-width:62ch">This part exists so neither of us wastes an afternoon. Answer it honestly — "not yet" is a completely respectable answer and we\'ll tell you so.</p>' +
+        '<p class="igf-field-hint" style="margin-bottom:26px;max-width:62ch">This part exists so neither of us wastes an afternoon. Answer it honestly. "Not yet" is a completely respectable answer and we\'ll tell you so.</p>' +
         '<div style="display:flex;flex-direction:column;gap:22px">' +
           '<div class="igf-two">' +
             '<div class="igf-field"><label class="igf-field-label" for="igf-when">When do you want to start?</label>' +
@@ -388,7 +388,7 @@ IGF.mountApplyForm = function (container, source) {
               '<select class="igf-select" id="igf-invest">' +
                 '<option value="">Choose one</option>' +
                 '<option value="Ready to invest in the right fit">Ready to invest in the right fit</option>' +
-                '<option value="Open, want to see the number first">Open — want to see the number first</option>' +
+                '<option value="Open, want to see the number first">Open, want to see the number first</option>' +
                 '<option value="Looking for the lowest-cost option">Looking for the lowest-cost option</option>' +
               '</select></div>' +
           '</div>' +
@@ -411,7 +411,7 @@ IGF.mountApplyForm = function (container, source) {
       '<div class="igf-form-foot">' +
         '<div class="igf-form-error" data-igf-error role="alert" aria-live="assertive"></div>' +
         '<button type="button" class="igf-submit-btn" data-igf-submit>Submit application</button>' +
-        '<p class="igf-form-footnote">A real person reads every application. You\'ll hear back within two business days either way — including if the answer is no.</p>' +
+        '<p class="igf-form-footnote">A real person reads every application. You\'ll hear back within two business days either way, including if the answer is no.</p>' +
       '</div>' +
     '</div>' +
 
@@ -499,7 +499,7 @@ IGF.mountApplyForm = function (container, source) {
       var first = state.fullName.trim().split(' ')[0];
       sentEl.querySelector('[data-igf-sent-name]').textContent =
         (first ? 'Thanks, ' + first + '. ' : '') +
-        'We read applications ourselves, in order, and you\'ll get a straight answer within two business days — yes, not yet, or a recommendation to see someone else first.';
+        'We read applications ourselves, in order, and you\'ll get a straight answer within two business days: yes, not yet, or a recommendation to see someone else first.';
       notSentEl.style.display = 'none';
       sentEl.classList.add('is-visible');
     };
