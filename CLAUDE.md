@@ -34,6 +34,7 @@ snippet per page that loads it.
 
 - Google Ads conversion (`AW-594857657/o00jCNmMr7oZELmd05sC`) fires only on a successful
   Apply submit (pages/apply.html) and KGP form success (pages/kgp.html). Never on page load.
+- Apply form also posts to `submitApplication` in the iron-gang-training repo, which emails every answer to info@irongangfit.com. The thank-you screen waits for it.
 - Apply form posts to MailerLite form 201874202245990065; KGP form uses MailerLite embed 47548792.
 - Never submit the real forms when testing; use the test pages.
 - Adding a new page: create `pages/<name>.html`, add a matching snippet in `squarespace/`,

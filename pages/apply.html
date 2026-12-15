@@ -274,6 +274,11 @@ window.IGF_CONFIG = {
   mailerliteAction: '',          // guide / email-capture forms (not built in this package)
   mailerliteApplyAction: 'https://assets.mailerlite.com/jsonp/2469049/forms/201874202245990065/subscribe',     // <-- PASTE YOUR APPLICATION FORM'S ACTION URL HERE
 
+  /* --- Iron Gang Training app ------------------------------------
+     Saves each application and emails every answer to info@irongangfit.com
+     (submitApplication in the iron-gang-training repo). */
+  applicationUrl: 'https://us-central1-iron-gang-training.cloudfunctions.net/submitApplication',
+
   gymName: 'Elev8tion Fitness',
   city: 'Boca Raton, FL',
   email: 'info@irongangfit.com',
@@ -291,6 +296,19 @@ window.igfSubmit = function (action, payload) {
   body.append('ml-submit', '1');
   body.append('anticsrf', 'true');
   return fetch(action, { method: 'POST', body: body, mode: 'no-cors' });
+};
+
+/* Sends an application to the Iron Gang Training app. Unlike MailerLite, the app answers,
+   so this only resolves once the application is saved. Rejects with a message to show. */
+window.igfSendApplication = function (id, answers, website) {
+  var generic = 'Your application did not send. Check your connection and tap Submit again. Your answers are still here. If it keeps happening, email info@irongangfit.com.';
+  return fetch(window.IGF_CONFIG.applicationUrl, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data: { id: id, answers: answers, website: website } })
+  }).then(function (r) { return r.json(); }, function () { throw new Error(generic); }).then(function (d) {
+    if (d && d.result && d.result.ok) return;
+    throw new Error(d && d.error && d.error.status === 'RESOURCE_EXHAUSTED' ? d.error.message : generic);
+  }, function () { throw new Error(generic); });
 };
 
 /* ==================== Shared nav burger toggle ==================== */
@@ -316,6 +334,8 @@ IGF.mountApplyForm = function (container, source) {
     sending:false
   };
   var mountedAt = Date.now();   // bot check: real people take more than a few seconds
+  // One id per application, so a second tap on Submit never emails it twice.
+  var applicationId = 'web-' + mountedAt.toString(36) + '-' + (Math.random().toString(36) + Math.random().toString(36)).replace(/[^a-z0-9]/g, '').slice(0, 20);
 
   container.innerHTML =
     '<div class="igf-form-stack" data-igf-form-notSent>' +
@@ -511,25 +531,27 @@ IGF.mountApplyForm = function (container, source) {
                 (e && e.isTrusted === false);           // "clicked" by a script, not a person
     if (isBot) { finish(); return; }
 
+    var payload = {
+      name: state.fullName.trim(), email: state.email.trim(), phone: state.phone.trim(),
+      format: state.format, situation: state.situation.trim(), goal: state.goal.trim(),
+      tried: state.tried.trim(), experience: state.experience, days: state.days,
+      timeline: state.timeline, investment: state.investment, commitment: state.commitment,
+      referral: state.referral.trim(), lead_source: source || 'website-apply'
+    };
+    // MailerLite never says whether it worked, so it can't hold up or stop the application.
     Promise.resolve(window.igfSubmit(
-      (window.IGF_CONFIG && (window.IGF_CONFIG.mailerliteApplyAction || window.IGF_CONFIG.mailerliteAction)) || '',
-      {
-        name: state.fullName.trim(), email: state.email.trim(), phone: state.phone.trim(),
-        format: state.format, situation: state.situation.trim(), goal: state.goal.trim(),
-        tried: state.tried.trim(), experience: state.experience, days: state.days,
-        timeline: state.timeline, investment: state.investment, commitment: state.commitment,
-        referral: state.referral.trim(), lead_source: source || 'website-apply'
-      }
-    )).then(function () {
+      (window.IGF_CONFIG && (window.IGF_CONFIG.mailerliteApplyAction || window.IGF_CONFIG.mailerliteAction)) || '', payload
+    )).catch(function () {});
+    // The thank-you screen and the Google Ads conversion wait for the app to confirm it was saved.
+    window.igfSendApplication(applicationId, payload, val('igf-website')).then(function () {
       if (window.gtag) { gtag('event', 'conversion', {'send_to': 'AW-594857657/o00jCNmMr7oZELmd05sC'}); }
       finish();
-    }).catch(function () {
-      // The request never left the phone (no signal, flaky Wi-Fi). Keep every
-      // answer on screen and let them try again, instead of a thank-you screen
+    }).catch(function (err) {
+      // Keep every answer on screen and let them try again, instead of a thank-you screen
       // for an application nobody received.
       state.sending = false;
       submitBtn.textContent = submitLabel;
-      showError('Your application did not send. Check your connection and tap Submit again. Your answers are still here.');
+      showError(err.message);
     });
   });
 };

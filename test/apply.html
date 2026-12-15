@@ -5,11 +5,20 @@
 <script>
   // Stand-ins for things Squarespace normally provides, so tests never
   // count real Google Ads conversions or send real form submissions.
-  window.__conv = 0; window.__sent = 0;
+  window.__conv = 0; window.__sent = 0; window.__app = [];
+  // Add ?app=down to the address to see what an applicant sees when the app can't be reached.
+  // Add ?app=local to send to the iron-gang-training emulators instead (nothing real is sent).
+  var appMode = (/[?&]app=(\w+)/.exec(location.search) || [])[1];
   window.gtag = function () { if (arguments[1] === 'conversion') window.__conv++; };
   var realFetch = window.fetch;
   window.fetch = function (u, o) {
     if (String(u).indexOf('mailerlite') !== -1) { window.__sent++; return Promise.resolve(new Response('')); }
+    if (String(u).indexOf('submitApplication') !== -1) {
+      window.__app.push(JSON.parse(o.body).data);
+      if (appMode === 'down') return Promise.reject(new TypeError('Failed to fetch'));
+      if (appMode === 'local') return realFetch('http://127.0.0.1:5001/demo-iron-gang/us-central1/submitApplication', o);
+      return Promise.resolve(new Response('{"result":{"ok":true}}'));
+    }
     return realFetch.apply(this, arguments);
   };
 </script>
