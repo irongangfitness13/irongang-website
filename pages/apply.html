@@ -373,7 +373,7 @@ IGF.mountApplyForm = function (container, source) {
 
       '<div class="igf-form-panel">' +
         '<div class="igf-form-panel-head" style="margin-bottom:10px"><span class="igf-form-step-num">03</span><h2 class="igf-form-step-title">Straight answers</h2></div>' +
-        '<p class="igf-field-hint" style="margin-bottom:26px;max-width:62ch">This part exists so neither of us wastes an afternoon. Answer it honestly. "Not yet" is a completely respectable answer and we\'ll tell you so.</p>' +
+        '<p class="igf-field-hint" style="margin-bottom:26px;max-width:62ch">This part exists so neither of us wastes an afternoon. Answer it honestly. "Not yet" is a completely respectable answer, and we\'ll tell you so.</p>' +
         '<div style="display:flex;flex-direction:column;gap:22px">' +
           '<div class="igf-two">' +
             '<div class="igf-field"><label class="igf-field-label" for="igf-when">When do you want to start?</label>' +
@@ -388,7 +388,7 @@ IGF.mountApplyForm = function (container, source) {
               '<select class="igf-select" id="igf-invest">' +
                 '<option value="">Choose one</option>' +
                 '<option value="Ready to invest in the right fit">Ready to invest in the right fit</option>' +
-                '<option value="Open, want to see the number first">Open, want to see the number first</option>' +
+                '<option value="Open, want to see the number first">Open: want to see the number first</option>' +
                 '<option value="Looking for the lowest-cost option">Looking for the lowest-cost option</option>' +
               '</select></div>' +
           '</div>' +
@@ -482,7 +482,7 @@ IGF.mountApplyForm = function (container, source) {
 
     if (!state.fullName.trim()) return showError('We need your name.', 'igf-name');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email.trim())) return showError('That email address will not work.', 'igf-email');
-    if (!state.format) return showError('Pick how you want to train: in person or hybrid.', 'igf-format');
+    if (!state.format) return showError('Pick how you want to train: Foundation Build (remote), in person, hybrid, or not sure yet.', 'igf-format');
     if (state.situation.trim().length < 25) return showError('Tell us more about what is going on. A sentence or two is not enough to go on.', 'igf-situation');
     if (!state.timeline) return showError('Let us know when you want to start.', 'igf-when');
     if (!state.investment) return showError('Answer the investment question. It saves us both time.', 'igf-invest');
